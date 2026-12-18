@@ -39,5 +39,12 @@ update:
     source: https://docs.elevatedsensors.com/firmware/bt-proxy-mk1/latest/bt-proxy-mk1.manifest.json
     update_interval: 25h
 
+button:
+  - platform: template
+    name: Check for Updates
+    entity_category: config
+    on_press:
+      - update.check: update_http_request
+
 http_request:
   verify_ssl: true
