@@ -3,7 +3,7 @@ packages:
 
 esphome:
   project:
-    version: dev # This will be replace by the github workflows with the `dev` version
+    version: dev # This will be replaced by the github workflows with the `dev` version
 
 update:
   - id: !extend update_http_request

@@ -13,19 +13,6 @@ esp32:
   framework:
     type: esp-idf
 
-i2c:
-  scl: GPIO4
-  sda: GPIO5
-  scan: true
-  id: i2c_0
-
-uart:
-  tx_pin: GPIO6
-  rx_pin: GPIO7
-  baud_rate: 256000
-  parity: NONE
-  stop_bits: 1
-  id: uart_0
 
 # Enabled Logging
 logger:
@@ -34,6 +21,9 @@ logger:
 
 # Enable Home Assistant API
 api:
+  # After adoption, generate a key in the ESPHome dashboard and uncomment:
+  # encryption:
+  #   key: "YOUR_ENCRYPTION_KEY"
 
 # Enable WiFi
 wifi:
@@ -51,18 +41,25 @@ ota:
       then:
         - script.execute: led_ota
 
+i2c:
+  scl: GPIO4
+  sda: GPIO5
+  scan: true
+  id: i2c_0
+
 packages:
   esphome-common:
     url: https://github.com/ElevatedSensors/esphome-common
     ref: main
     refresh: always
     files:
+      - ambient-light-ltr.yaml
       - bluetooth-proxy.yaml
+      - diagnostics.yaml
       - led-ws2812.yaml
       - led-status.yaml
-      - ambient-light-ltr.yaml
       - usb-c-power.yaml
-      - diagnostics.yaml
+
 substitutions:
   led_data_pin: GPIO10
   ambient_light_glass_attenuation_factor: 2 # Sensor is behind acrylic with 50% transmission
